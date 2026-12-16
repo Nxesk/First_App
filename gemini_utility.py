@@ -1,17 +1,20 @@
 import os
 import json
+import streamlit as st
 from google import genai
 
-#https://aistudio.google.com/docs/get-started
 
 working_directory = os.path.dirname(os.path.abspath(__file__))
 
 config_file_path = f"{working_directory}/config.json"
-with open(config_file_path) as f:
-    config_data = json.load(f)
 
-#loading the api key
-GOOGLE_API_KEY = config_data["GOOGLE_API_KEY"]
+if os.path.exists(config_file_path):   
+    with open(config_file_path) as f:
+        GOOGLE_API_KEY = json.load(f)["GOOGLE_API_KEY"]
+else:                                
+    GOOGLE_API_KEY = st.secrets["GOOGLE_API_KEY"]
+
+
 
 #configuring genai with API key
 client = genai.Client(api_key=GOOGLE_API_KEY)
