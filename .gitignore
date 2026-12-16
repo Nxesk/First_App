@@ -1,0 +1,9 @@
+config.json
+.env
+__pycache__/
+venv/
+.venv/
+.streamlit/secrets.toml
+.vscode/
+.agents/
+test.jpg
